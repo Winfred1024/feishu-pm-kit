@@ -1,5 +1,10 @@
 # feishu-pm-kit
 
+[![tests](https://github.com/Winfred1024/feishu-pm-kit/actions/workflows/tests.yml/badge.svg)](https://github.com/Winfred1024/feishu-pm-kit/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/github/license/Winfred1024/feishu-pm-kit)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![Last commit](https://img.shields.io/github/last-commit/Winfred1024/feishu-pm-kit)](https://github.com/Winfred1024/feishu-pm-kit/commits/main)
+
 > 可快速部署到飞书的 **AI 项目经理 Agent + 项目管理系统** 部署套件。
 > 一份共享引擎驱动多个团队实例,新团队"加一份 config + 跑一条 bootstrap"即可上线。
 
