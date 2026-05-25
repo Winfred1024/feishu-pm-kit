@@ -1,0 +1,39 @@
+# {{display}} 项目管理体系说明
+
+> feishu-pm-kit 实例。**入口看 [总索引.md](总索引.md)**;引擎在 `../../engine/`。
+
+## 目录结构
+
+| 目录/文件 | 放什么 |
+|------|--------|
+| `config.yaml` | 本实例配置(团队/群/Bitable/agent) |
+| `CLAUDE.md` | agent 操作手册(bootstrap 渲染) |
+| `总索引.md` | 🤖 全局导航 + 健康看板(脚本生成,勿手改) |
+| `项目档案/` | 各项目 `{编号}_{简称}.md` + 🤖`索引.md` |
+| `客户档案/ 月度KPI/ 知识库/` | 各业务域 + 🤖`索引.md` |
+| `模板/` | `项目档案模板.md`(唯一权威模板) |
+| `.governance/report.json` | 🤖 校验报告 |
+| `.state/` | 轮询断点、WS 事件流(自动生成) |
+
+## 索引怎么来:跑脚本,不手填
+
+```bash
+cd <本实例目录>
+python3 ../../engine/gen_index.py --instance .          # 生成索引 + 校验 + report.json
+python3 ../../engine/gen_index.py --instance . --check  # 只校验,有 ERROR 退出非零
+python3 ../../engine/bitable_sync.py --instance .       # 推项目台账到飞书多维表格(单向)
+```
+
+索引数据全部来自各项目 md 的 frontmatter(唯一事实源)。改了项目就重跑,索引永不滞后。
+
+## 四项治理校验
+必填/占位、公式一致性(毛利=收入−成本等)、新鲜度(进行中超 `stale_days` 天预警)、命名/编号。
+🔴 ERROR 必须修;⚠️ WARN 是待补数据提示。明细见 `.governance/report.json`。
+
+## 新建项目
+1. 复制 `模板/项目档案模板.md` → `项目档案/{编号}_{简称}.md`
+2. 编号 = config 的 `project_id_prefix` 内嵌 `Z`(正式)/`C`(测试)+ 5 位流水号
+3. 填 frontmatter(恒必填字段 + `last_updated`)
+4. 跑 `gen_index` + `bitable_sync`,索引/看板/飞书台账自动更新
+
+详细 schema 见 `模板/项目档案模板.md`。

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+instances/*/.state/
+.pytest_cache/
+
+# gen_index 在测试夹具里跑出来的生成物(非源文件)
+tests/fixtures/instance/总索引.md
+tests/fixtures/instance/**/索引.md
+tests/fixtures/instance/.governance/

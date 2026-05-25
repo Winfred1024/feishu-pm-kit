@@ -1,0 +1,19 @@
+# feishu-pm-kit 实例配置; 凭据(app secret)只存 lark-cli profile, 不放此文件
+instance:
+  name: <实例id-目录名>
+  display: <团队展示名>
+  project_id_prefix: <编号前缀如QXCDC26>
+  type_code_pos: 5
+feishu:
+  profile: default
+  group_chat_id: <oc_部署时填>
+  dm_chat_ids: {}
+  team: {}  # bootstrap 自动拉取
+  manager_open_ids: []
+bitable: {enabled: true, app_token: "", table_id: ""}  # bootstrap 建表后回填
+agent: {daily_report_time: "18:30", reply_policy: at_or_relevant, stale_days: 14}
+pm:
+  domains: [项目档案, 客户档案, 月度KPI, 知识库]
+  active_stages: [勘验, 报价, 合同, 施工中]
+  final_stages: [完结, 中止]
+  lead_stage: 线索

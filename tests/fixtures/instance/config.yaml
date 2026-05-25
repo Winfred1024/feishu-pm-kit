@@ -1,0 +1,18 @@
+instance:
+  name: demo
+  display: 演示团队
+  project_id_prefix: QXCDC26
+  type_code_pos: 5
+feishu:
+  profile: default
+  group_chat_id: oc_demo
+  dm_chat_ids: {张三: oc_dm}
+  team: {ou_a: 甲, ou_b: 乙}
+  manager_open_ids: [ou_a]
+bitable: {enabled: true, app_token: "", table_id: ""}
+agent: {daily_report_time: "18:30", reply_policy: at_or_relevant, stale_days: 14}
+pm:
+  domains: [项目档案, 客户档案, 月度KPI, 知识库]
+  active_stages: [勘验, 报价, 合同, 施工中]
+  final_stages: [完结, 中止]
+  lead_stage: 线索
